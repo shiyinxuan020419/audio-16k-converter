@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>音频批量转换</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script defer src="./app.js"></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="tool-header" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">本地处理，不上传文件</p>
+          <h1 id="page-title">音频批量转换</h1>
+        </div>
+        <dl class="target-spec">
+          <div>
+            <dt>采样率</dt>
+            <dd id="target-sample-rate">16 kHz</dd>
+          </div>
+          <div>
+            <dt>声道</dt>
+            <dd id="target-channel">单声道</dd>
+          </div>
+          <div>
+            <dt>格式</dt>
+            <dd id="target-format">WAV PCM 16-bit</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="workspace" aria-label="音频转换工具">
+        <div class="drop-panel">
+          <label id="drop-zone" class="drop-zone" for="file-input">
+            <span class="drop-icon" aria-hidden="true"></span>
+            <span class="drop-title">拖入音频文件</span>
+            <span class="drop-subtitle">或点击选择多个文件</span>
+            <input id="file-input" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.flac,.ogg,.opus,.webm,.amr" multiple>
+          </label>
+
+          <fieldset class="settings-panel">
+            <legend>统一输出设置</legend>
+            <p class="settings-note">使用 SoX Resampler 高质量重采样；MP3/AAC/Opus 使用偏保真的编码参数。</p>
+            <label class="field">
+              <span>采样率</span>
+              <select id="global-sample-rate">
+                <option value="8000">8 kHz</option>
+                <option value="16000" selected>16 kHz</option>
+                <option value="22050">22.05 kHz</option>
+                <option value="24000">24 kHz</option>
+                <option value="44100">44.1 kHz</option>
+                <option value="48000">48 kHz</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>声道</span>
+              <select id="global-channel-mode">
+                <option value="mono" selected>单声道</option>
+                <option value="stereo">双声道</option>
+                <option value="keep">保持原声道</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>格式</span>
+              <select id="global-format">
+                <option value="wav" selected>WAV PCM 16-bit</option>
+                <option value="mp3">MP3 高质量 VBR</option>
+                <option value="m4a">M4A AAC 256k</option>
+                <option value="flac">FLAC</option>
+                <option value="opus">OGG Opus 160k</option>
+              </select>
+            </label>
+            <button id="apply-settings" class="button compact" type="button" disabled>应用到队列</button>
+          </fieldset>
+
+          <div class="actions" aria-label="批量操作">
+            <button id="convert-all" class="button primary" type="button" disabled>转换全部</button>
+            <button id="download-all" class="button" type="button" disabled>打包下载</button>
+            <button id="clear-all" class="button ghost" type="button" disabled>清空</button>
+          </div>
+
+          <div class="summary" aria-live="polite">
+            <span id="summary-count">0 个文件</span>
+            <span id="summary-size">0 B</span>
+          </div>
+          <p id="global-status" class="global-status" role="status">选择文件后开始转换。</p>
+        </div>
+
+        <div class="queue-panel">
+          <div class="queue-header">
+            <h2>转换队列</h2>
+            <span id="queue-progress">等待文件</span>
+          </div>
+          <ul id="queue-list" class="queue-list" aria-live="polite"></ul>
+          <div id="empty-state" class="empty-state">
+            <p>还没有文件。</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
